@@ -1,13 +1,32 @@
 package kh.edu.istad.restapi.modal;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.springframework.lang.Contract;
+
 import java.util.UUID;
 
-public record User(
-        UUID id,
-        String username,
-        String password,
-        String fullname
+@Entity
+@Table(name = "e1_users")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 
-) {
+public class User{
+        @Id
+       private UUID id;
+        @Column(nullable = false, unique = true, length = 28)
+        private String username;
+        @Column(nullable = false)
+        private  String password;
+        @Column(nullable = false, length = 36)
+        private  String fullName;
 
+
+        @OneToOne(mappedBy = "user")
+        private Customer customer;
 }
