@@ -21,6 +21,7 @@ public class UserController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
     public void deleteById(@PathVariable UUID id){
+
         userService.deteleById(id);
     }
 

@@ -9,6 +9,10 @@ import java.util.UUID;
 
 public interface UserService {
 
+
+
+    UserDto updateById();
+
     // Define business logic
     UserDto addNew(UserAddDto userAddDto);
     List<UserDto> getAll();
@@ -18,8 +22,10 @@ public interface UserService {
     // DeleteById
     void deteleById(UUID id);
 
+    UserDto updateById(UUID id, UserUpdateDto userUpdateDto);
+
     // UpdateById
-    void updateById(UUID id, UserUpdateDto userUpdateDto);
+
 
 
 }
